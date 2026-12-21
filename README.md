@@ -1,3 +1,11 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
+    <img alt="Etovucca CTF" src="./assets/banner-dark.svg" width="100%">
+  </picture>
+</div>
+
 # Etovucca (BallotSec Quest CTF)
 
 Deliberately vulnerable electronic voting-machine Capture The Flag (CTF) lab built to practice chaining application and systems vulnerabilities from unauthenticated web access to privileged audit-binary compromise.
@@ -5,6 +13,13 @@ Deliberately vulnerable electronic voting-machine Capture The Flag (CTF) lab bui
 > **Educational Use Only:** This repository contains intentionally vulnerable code for local security training inside an isolated Docker container. Do **not** deploy on public networks.
 
 ---
+
+
+## Live Lab Verification Preview
+
+<p align="center">
+  <img src="./assets/demo-preview.svg" alt="Etovucca CTF — Live Lab Verification Preview" width="100%">
+</p>
 
 ## Attack Chain Overview
 
