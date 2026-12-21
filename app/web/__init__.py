@@ -1,0 +1,1 @@
+"""Etovucca web package."""

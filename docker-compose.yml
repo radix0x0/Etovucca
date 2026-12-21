@@ -1,0 +1,13 @@
+services:
+  etovucca:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: etovucca-ctf
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - PORT=8080
+      - ETOVUCCA_FLAG_1=FLAG{etovucca_stage1_xss_portal}
+      - ETOVUCCA_FLAG_4=FLAG{etovucca_stage4_memory_corruption}
+    restart: unless-stopped
