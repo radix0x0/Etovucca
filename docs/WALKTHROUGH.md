@@ -1,10 +1,10 @@
-# Etovucca (BallotSec Quest CTF) — Walkthrough & Remediation Guide
+# Etovucca (BallotSec Quest CTF) - Walkthrough & Remediation Guide
 
 > **Disclaimer:** This guide is strictly for educational use inside the local Dockerized Etovucca CTF environment.
 
 ---
 
-## Stage 1: Cross-Site Scripting (XSS) — `app/web/server.py`
+## Stage 1: Cross-Site Scripting (XSS) - `app/web/server.py`
 
 ### Vulnerability Mechanism
 In `render_portal_page()`, both the `search_query` parameter (`GET /?q=...`) and stored `FEEDBACK_ENTRIES` comments (`POST /feedback`) are interpolated directly into HTML without output encoding. When an administrator bot reviews feedback via `GET /admin/review`, the presence of unescaped script markup simulates a privileged session token exposure (`ETOVUCCA_ADMIN_TOKEN` and `FLAG_STAGE_1`).
@@ -19,7 +19,7 @@ In `render_portal_page()`, both the `search_query` parameter (`GET /?q=...`) and
 
 ---
 
-## Stage 2: Legacy CGI Command Injection — `app/cgi-bin/status.sh`
+## Stage 2: Legacy CGI Command Injection - `app/cgi-bin/status.sh`
 
 ### Vulnerability Mechanism
 `app/cgi-bin/status.sh` reads untrusted HTTP environment variables (`HTTP_USER_AGENT` and `QUERY_STRING`) and passes `QUERY_DIAG` directly into `eval`. This mirrors legacy CGI and Shellshock-style environment-to-shell injection flaws where untrusted metadata is interpreted by `/bin/bash`.
@@ -34,7 +34,7 @@ In `render_portal_page()`, both the `search_query` parameter (`GET /?q=...`) and
 
 ---
 
-## Stage 3: Permission Re-delegation — `app/scripts/delegate_tally.sh`
+## Stage 3: Permission Re-delegation - `app/scripts/delegate_tally.sh`
 
 ### Vulnerability Mechanism
 `webuser` is granted passwordless `sudo` access to run `/opt/etovucca/app/scripts/delegate_tally.sh` as the `tally` user. However, the script:
@@ -51,7 +51,7 @@ In `render_portal_page()`, both the `search_query` parameter (`GET /?q=...`) and
 
 ---
 
-## Stage 4: Memory Corruption (Stack Buffer Overflow) — `app/src/tally_audit.c`
+## Stage 4: Memory Corruption (Stack Buffer Overflow) - `app/src/tally_audit.c`
 
 ### Vulnerability Mechanism
 `process_batch_label()` copies an arbitrary-length `argv[1]` string into a fixed 64-byte stack buffer (`char batch_buf[64]`) using `strcpy()`. The binary is compiled in Docker with `-fno-stack-protector -z execstack -no-pie` to disable stack canaries, NX, and PIE for educational binary exploitation practice.

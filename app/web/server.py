@@ -1,4 +1,4 @@
-"""Etovucca (BallotSec Quest CTF) — Educational Web Portal.
+"""Etovucca (BallotSec Quest CTF) - Educational Web Portal.
 
 Intentionally vulnerable Python stdlib HTTP server for local CTF training.
 Demonstrates unescaped HTML rendering (XSS) and simulated admin session
@@ -56,7 +56,7 @@ def render_portal_page(search_query: str = "") -> str:
 </head>
 <body>
   <h1>Etovucca BallotSec Portal</h1>
-  <p><em>Educational CTF Lab — Localhost Training Environment Only</em></p>
+  <p><em>Educational CTF Lab - Localhost Training Environment Only</em></p>
   <form method="GET" action="/">
     <label for="q">Search Candidates:</label>
     <input id="q" name="q" type="text" value="">

@@ -18,7 +18,7 @@ Deliberately vulnerable electronic voting-machine Capture The Flag (CTF) lab bui
 ## Live Lab Verification Preview
 
 <p align="center">
-  <img src="./assets/demo-preview.svg" alt="Etovucca CTF — Live Lab Verification Preview" width="100%">
+  <img src="./assets/demo-preview.svg" alt="Etovucca CTF - Live Lab Verification Preview" width="100%">
 </p>
 
 ## Attack Chain Overview

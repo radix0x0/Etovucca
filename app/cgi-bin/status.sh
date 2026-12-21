@@ -1,5 +1,5 @@
 #!/bin/bash
-# Etovucca (BallotSec Quest CTF) — Stage 2: Legacy CGI Status Handler
+# Etovucca (BallotSec Quest CTF) - Stage 2: Legacy CGI Status Handler
 # Intentionally vulnerable for educational CTF training.
 # Demonstrates unsafe handling of untrusted HTTP/environment input in a shell CGI.
 

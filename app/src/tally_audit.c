@@ -1,5 +1,5 @@
 /*
- * Etovucca (BallotSec Quest CTF) — Stage 4: Tally Audit Binary
+ * Etovucca (BallotSec Quest CTF) - Stage 4: Tally Audit Binary
  *
  * NOTICE: This program is intentionally vulnerable (unbounded strcpy into a
  * fixed-size stack buffer) for educational Capture The Flag (CTF) training

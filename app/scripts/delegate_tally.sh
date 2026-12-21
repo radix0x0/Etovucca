@@ -1,5 +1,5 @@
 #!/bin/bash
-# Etovucca (BallotSec Quest CTF) — Stage 3: Permission Re-delegation
+# Etovucca (BallotSec Quest CTF) - Stage 3: Permission Re-delegation
 # Intentionally vulnerable for educational CTF training.
 # Demonstrates misconfigured privilege delegation to the `tally` user.
 

@@ -1,6 +1,6 @@
 FROM python:3.12-slim
 
-# Educational CTF lab environment — deliberately vulnerable by design.
+# Educational CTF lab environment - deliberately vulnerable by design.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     bash \
     gcc \
